@@ -1,7 +1,7 @@
 package org.ted.bankapplication.repository.secondary;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.ted.bankapplication.rule.Rule;
+import org.ted.bankapplication.model.rule.Rule;
 
 import java.util.UUID;
 

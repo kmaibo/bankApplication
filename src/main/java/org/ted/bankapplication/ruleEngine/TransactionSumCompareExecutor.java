@@ -2,18 +2,22 @@ package org.ted.bankapplication.ruleEngine;
 
 import org.springframework.stereotype.Component;
 import org.ted.bankapplication.enums.ProductType;
+import org.ted.bankapplication.enums.TransactionType;
 import org.ted.bankapplication.model.Transaction;
 import org.ted.bankapplication.model.User;
 import org.ted.bankapplication.model.rule.Query;
 import org.ted.bankapplication.repository.primary.TransactionRepository;
+import org.ted.bankapplication.service.TransactionQueryService;
 
 @Component
 public class TransactionSumCompareExecutor implements QueryExecutor {
 
     private final TransactionRepository repo;
+    private final TransactionQueryService queryService;
 
-    public TransactionSumCompareExecutor(TransactionRepository repo) {
+    public TransactionSumCompareExecutor(TransactionRepository repo, TransactionQueryService queryService) {
         this.repo = repo;
+        this.queryService = queryService;
     }
 
     @Override
@@ -29,10 +33,10 @@ public class TransactionSumCompareExecutor implements QueryExecutor {
         String operator = query.getArguments().get(2);
         long value = Long.parseLong(query.getArguments().get(3));
 
-        long sum = repo.findTransactionsByUserId(user.getId())
+        long sum = repo.findAllUserTransactions(user.getId())
                 .stream()
                 .filter(t -> t.getProductType() == productType)
-                .filter(t -> t.getType().equals(txType))
+                .filter(t -> t.getType() == TransactionType.DEPOSIT)
                 .mapToLong(t->t.getAmount().longValue()).sum();
 
         return compare(sum, value, operator);

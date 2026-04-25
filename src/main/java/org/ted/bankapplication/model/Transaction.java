@@ -1,6 +1,7 @@
 package org.ted.bankapplication.model;
 
 import jakarta.persistence.*;
+import org.ted.bankapplication.enums.ProductType;
 import org.ted.bankapplication.enums.TransactionType;
 
 import java.math.BigDecimal;
@@ -17,13 +18,14 @@ public class Transaction {
     private BigDecimal amount;
     private TransactionType type;
     private LocalDateTime timestamp;
+    private ProductType productType;
 
     @ManyToOne
-    @JoinColumn(name = "from_acount_id")
+    @JoinColumn(name = "from_account_id")
     private BankAccount fromAccount;
 
     @ManyToOne
-    @JoinColumn(name = "to_acount_id")
+    @JoinColumn(name = "to_account_id")
     private BankAccount toAccount;
 
     public long getId() {
@@ -72,5 +74,13 @@ public class Transaction {
 
     public void setToAccount(BankAccount toAccount) {
         this.toAccount = toAccount;
+    }
+
+    public ProductType getProductType() {
+        return productType;
+    }
+
+    public void setProductType(ProductType productType) {
+        this.productType = productType;
     }
 }

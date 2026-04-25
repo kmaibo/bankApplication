@@ -6,10 +6,9 @@ import org.springframework.stereotype.Service;
 import org.ted.bankapplication.enums.TransactionType;
 import org.ted.bankapplication.model.BankAccount;
 import org.ted.bankapplication.model.Transaction;
-import org.ted.bankapplication.model.User;
-import org.ted.bankapplication.repository.BankAccountRepository;
-import org.ted.bankapplication.repository.TransactionRepository;
-import org.ted.bankapplication.repository.UserRepository;
+import org.ted.bankapplication.repository.primary.BankAccountRepository;
+import org.ted.bankapplication.repository.primary.TransactionRepository;
+import org.ted.bankapplication.repository.primary.UserRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -41,6 +40,7 @@ public class AccountService {
         transaction.setAmount(amount);
         transaction.setType(TransactionType.DEPOSIT);
         transaction.setTimestamp(LocalDateTime.now());
+        transaction.setToAccount(edit);
         transactionRepository.save(transaction);
         return accountRepository.save(edit);
     }
@@ -50,9 +50,10 @@ public class AccountService {
         BankAccount edit = accountRepository.findById(bankAccount.getId()).orElseThrow();
         edit.setBalance(edit.getBalance().subtract(amount));
 
-        transaction.setAmount(transaction.getAmount().subtract(amount));
+        transaction.setAmount(amount.negate());
         transaction.setType(TransactionType.WITHDRAWAL);
         transaction.setTimestamp(LocalDateTime.now());
+        transaction.setToAccount(edit);
         transactionRepository.save(transaction);
         return accountRepository.save(edit);
 
@@ -67,11 +68,12 @@ public class AccountService {
         fromAccount.setBalance(fromAccount.getBalance().subtract(amount));
         toAccount.setBalance(toAccount.getBalance().add(amount));
 
-        transaction.setAmount(amount);
+        transaction.setAmount(amount.negate());
         transaction.setType(TransactionType.TRANSFER);
         transaction.setToAccount(toAccount);
         transaction.setFromAccount(fromAccount);
         transaction.setTimestamp(LocalDateTime.now());
+
 
         transactionRepository.save(transaction);
         accountRepository.save(fromAccount);

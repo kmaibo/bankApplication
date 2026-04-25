@@ -2,7 +2,7 @@ package org.ted.bankapplication.controller;
 
 import org.springframework.web.bind.annotation.*;
 import org.ted.bankapplication.model.BankAccount;
-import org.ted.bankapplication.repository.BankAccountRepository;
+import org.ted.bankapplication.repository.primary.BankAccountRepository;
 import org.ted.bankapplication.service.AccountService;
 
 import java.math.BigDecimal;
@@ -35,17 +35,17 @@ public class AccountController {
     }
 
     @PatchMapping
-    public BankAccount deposit(@RequestBody BankAccount account, @RequestBody BigDecimal amount) {
+    public BankAccount deposit(@RequestParam BankAccount account,@RequestParam BigDecimal amount) {
         return accountService.deposit(account, amount);
     }
 
     @PatchMapping
-    public BankAccount withdraw(@RequestBody BankAccount account, @RequestBody BigDecimal amount) {
+    public BankAccount withdraw(@RequestParam BankAccount account,@RequestParam  BigDecimal amount) {
         return accountService.withdraw(account, amount);
     }
 
     @PatchMapping
-    public void transferMoney(@RequestBody BankAccount from,@RequestBody BankAccount to,@RequestBody BigDecimal amount) {
+    public void transferMoney(@RequestParam BankAccount from,@RequestParam BankAccount to,@RequestParam BigDecimal amount) {
         accountService.transferMoney(from,to,amount);
     }
 }

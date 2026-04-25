@@ -1,4 +1,4 @@
-package org.ted.bankapplication.repository;
+package org.ted.bankapplication.repository.primary;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.ted.bankapplication.model.BankAccount;

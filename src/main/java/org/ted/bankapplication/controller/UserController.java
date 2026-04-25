@@ -2,7 +2,7 @@ package org.ted.bankapplication.controller;
 
 import org.springframework.web.bind.annotation.*;
 import org.ted.bankapplication.model.User;
-import org.ted.bankapplication.repository.UserRepository;
+import org.ted.bankapplication.repository.primary.UserRepository;
 
 @RestController
 @RequestMapping("/users")
